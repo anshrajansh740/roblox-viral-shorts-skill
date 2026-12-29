@@ -1,8 +1,60 @@
 # Roblox Viral Shorts Skill
 
-An Antigravity agent skill for creating **vertical `9:16` 3D animated Roblox-style YouTube Shorts** — inspired by the viral *"In This Town…"* absurd-rule storytelling format.
+An AI coding-agent skill for creating **vertical `9:16` 3D animated Roblox-style YouTube Shorts** — inspired by the viral *"In This Town…"* absurd-rule storytelling format.
 
 Powered by the **`blocky-shorts`** Three.js + headless Chrome + ffmpeg rendering engine (**no Blender and no Roblox Studio required**). Every frame is rendered in 3D, paired with expressive character faces, dynamic camera moves, pop-in graphics, word-by-word captions, and auto-placed sound effects.
+
+---
+
+## Supported Coding Agents
+
+This skill works with **all major AI coding agents**:
+
+| Coding Agent | Skill / Instruction Path |
+| :--- | :--- |
+| **Google Antigravity** | Windows: `%USERPROFILE%\.gemini\config\skills\roblox-viral-shorts\SKILL.md`<br>macOS/Linux: `~/.gemini/config/skills/roblox-viral-shorts/SKILL.md` |
+| **Claude Code** | `~/.claude/skills/roblox-viral-shorts/SKILL.md` (or `.claude/skills/` in repo) |
+| **Cursor** | `.cursor/rules/roblox-viral-shorts.mdc` (copy contents of `SKILL.md`) |
+| **OpenAI Codex** | `~/.codex/skills/roblox-viral-shorts/SKILL.md` (or attach in `AGENTS.md`) |
+| **Gemini CLI** | `~/.gemini/skills/roblox-viral-shorts/SKILL.md` |
+| **GitHub Copilot / Any Agent** | Paste or reference `SKILL.md` in `.github/copilot-instructions.md` or `AGENTS.md` |
+
+> **Companion engine:** Place the **`blocky-shorts`** skill folder alongside `roblox-viral-shorts` (e.g. `skills/blocky-shorts/`).
+
+---
+
+## Requirements
+
+| Requirement | Version / Package | Purpose |
+| :--- | :--- | :--- |
+| **Node.js** | `v22+` (recommended for built-in WebSocket) | Runs `render.mjs` DevTools bridge |
+| **Google Chrome** | Latest stable | Headless WebGL 3D rendering |
+| **Python** | `3.10+` | Runs `bs.py` timing, audio mix & encode |
+| **Python packages** | `pip install -r requirements.txt` (`numpy`, `pillow`, `imageio`, `imageio-ffmpeg`) | Audio/image handling + bundled FFmpeg binary |
+| **FFmpeg** | System `ffmpeg` on `PATH` *(or from `imageio-ffmpeg`)* | Encodes final H.264/AAC MP4 (`-14 LUFS`) |
+| **ElevenLabs** *(optional)* | Any TTS or uploaded `.mp3` | Voice-over narration sync |
+
+---
+
+## One-Click Prompt for Any Coding Agent
+
+Copy and paste this into **Antigravity, Claude Code, Cursor, Codex, or any coding agent**:
+
+```text
+Set up the "roblox-viral-shorts" skill from:
+https://github.com/anshrajansh740/roblox-viral-shorts-skill
+
+Requirements to verify and install:
+1. Check Node.js (v22+ recommended) and Google Chrome availability.
+2. Check Python 3.10+ and install: pip install -r requirements.txt
+   (numpy, pillow, imageio, imageio-ffmpeg)
+3. Ensure ffmpeg is available on PATH (or expose the binary from imageio_ffmpeg).
+4. Install SKILL.md into the correct skills folder for this coding agent
+   (Antigravity / Claude Code / Cursor / Codex / Gemini CLI).
+5. Confirm the companion `blocky-shorts` skill folder is present alongside it.
+6. Update the local paths in SKILL.md to match this machine and validate with:
+   node <blocky-shorts>/scripts/render.mjs check <project>
+```
 
 ---
 
@@ -18,32 +70,14 @@ Powered by the **`blocky-shorts`** Three.js + headless Chrome + ffmpeg rendering
 
 ## Repository Contents
 
-- [`SKILL.md`](./SKILL.md) — The Antigravity skill definition and end-to-end production workflow.
-
----
-
-## Requirements
-
-- [Antigravity](https://antigravity.google) with the **`blocky-shorts`** 3D engine skill installed
-- **Node.js** (v22+ recommended for built-in WebSocket)
-- **Google Chrome** (for headless WebGL rendering)
-- **Python 3.10+** (`numpy`, `pillow`, `imageio-ffmpeg` or system `ffmpeg`)
-
----
-
-## Installation
-
-1. Copy `SKILL.md` into your global Antigravity skills folder:
-   - **Windows:** `%USERPROFILE%\.gemini\config\skills\roblox-viral-shorts\SKILL.md`
-   - **macOS / Linux:** `~/.gemini/config/skills/roblox-viral-shorts/SKILL.md`
-2. Ensure the companion `blocky-shorts` skill folder is installed alongside it under `skills/blocky-shorts/`.
-3. Update the local paths in `SKILL.md` if your username or Python location differs.
+- [`SKILL.md`](./SKILL.md) — The skill definition and end-to-end production workflow.
+- [`requirements.txt`](./requirements.txt) — Python dependencies required for audio mixing and encoding.
 
 ---
 
 ## Quick Usage
 
-Ask your agent:
+Ask your coding agent:
 
 > *"Use the `roblox-viral-shorts` skill to make a short about: In this town, when you check your phone, everyone freezes!"*
 
